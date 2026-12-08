@@ -8502,16 +8502,16 @@
         },
         {
             "name": "spatie/opening-hours",
-            "version": "4.2.3",
+            "version": "4.2.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/opening-hours.git",
-                "reference": "e9a15d116446b8b6d60168f621d0951f6476edf4"
+                "reference": "7621443ca0e512a8c94f40558e9a8e17492c9ad3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/opening-hours/zipball/e9a15d116446b8b6d60168f621d0951f6476edf4",
-                "reference": "e9a15d116446b8b6d60168f621d0951f6476edf4",
+                "url": "https://api.github.com/repos/spatie/opening-hours/zipball/7621443ca0e512a8c94f40558e9a8e17492c9ad3",
+                "reference": "7621443ca0e512a8c94f40558e9a8e17492c9ad3",
                 "shasum": ""
             },
             "require": {
@@ -8562,9 +8562,9 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/opening-hours/issues",
-                "source": "https://github.com/spatie/opening-hours/tree/4.2.3"
+                "source": "https://github.com/spatie/opening-hours/tree/4.2.5"
             },
-            "time": "2026-09-27T09:35:42+00:00"
+            "time": "2026-12-03T09:12:58+00:00"
         },
         {
             "name": "spatie/packagist-api",
