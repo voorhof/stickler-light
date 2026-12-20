@@ -29,6 +29,14 @@ Stickler Light is a production-ready Laravel starter kit for building content-dr
 - **Website essentials** — HTML head management via Laravel Head, model-driven sitemap generation, robots.txt support, opening hours, and cookie consent.
 - **Developer experience** — Laravel Boost AI skills, Vite and Sass asset tooling, Pest tests, Laravel Pint code formatting, and comprehensive documentation.
 
+## Quick Install
+
+```bash
+laravel new my-app --using=voorhof/stickler-light:v1.12.2 --phpunit --no-boost
+```
+
+Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).
+
 ## Documentation
 
 | File | Description |
@@ -37,14 +45,23 @@ Stickler Light is a production-ready Laravel starter kit for building content-dr
 | [FILAMENT.md](FILAMENT.md) | Filament admin panel implementation guide, including resources, plugins, and page views. |
 | [COMPOSER_PACKAGES.md](COMPOSER_PACKAGES.md) | Composer package dependencies and their roles in the application. |
 | [NODE_MODULES.md](NODE_MODULES.md) | Node.js package dependencies for frontend asset building. |
+| [ADMIN-MANUAL.md](ADMIN-MANUAL.md) | Dutch and English user guide for Stickler Light administrators. |
+| [ADMIN-MANUAL.pdf](ADMIN-MANUAL.pdf) | Printable PDF version of the administrators’ guide |
 
-## Quick Install
+### Regenerating the administrator manual PDF
 
-```bash
-laravel new my-app --using=voorhof/stickler-light:v1.12.2 --phpunit --no-boost
+After changing `ADMIN-MANUAL.md` or its print stylesheet, regenerate the PDF from the repository root with:
+
+```sh
+php scripts/render-admin-manual.php
 ```
 
-Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).
+The renderer uses the installed Composer dependencies and Google Chrome, then overwrites `ADMIN-MANUAL.pdf`. By default, it looks for Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe`. If Chrome is installed elsewhere, set `CHROME_PATH` to the full path of `chrome.exe` before running the command. In PowerShell, for example:
+
+```powershell
+$env:CHROME_PATH = 'D:\Apps\Chrome\chrome.exe'
+php scripts/render-admin-manual.php
+```
 
 ## Security Vulnerabilities
 
