@@ -55,18 +55,22 @@ Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_reva
     /**
      * PostController routes
      */
-    Route::get('/posts', [PostController::class, 'index'])
-        ->name('posts.index');
-    Route::get('/posts/{post}', [PostController::class, 'show'])
-        ->name('posts.show');
+    if (config('stickler.options.enable_blog_management')) {
+        Route::get('/posts', [PostController::class, 'index'])
+            ->name('posts.index');
+        Route::get('/posts/{post}', [PostController::class, 'show'])
+            ->name('posts.show');
+    }
 
     /**
      * ProjectController routes
      */
-    Route::get('/projects', [ProjectController::class, 'index'])
-        ->name('projects.index');
-    Route::get('/projects/{project}', [ProjectController::class, 'show'])
-        ->name('projects.show');
+    if (config('stickler.options.enable_project_management')) {
+        Route::get('/projects', [ProjectController::class, 'index'])
+            ->name('projects.index');
+        Route::get('/projects/{project}', [ProjectController::class, 'show'])
+            ->name('projects.show');
+    }
 });
 
 /**
@@ -90,10 +94,12 @@ if (app()->environment('local')) {
  *
  * PageController routes (!put these routes last!)
  */
-Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
-    Route::get('/pages', [PageController::class, 'index'])
-        ->name('pages.index');
-    Route::get('/{page}', [PageController::class, 'show'])
-        ->where('page', GenerateSlugAction::getExcludedSlugsRegexPattern())
-        ->name('pages.show');
-});
+if (config('stickler.options.enable_page_management')) {
+    Route::middleware('cache.dynamic:public;max_age=60;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
+        Route::get('/pages', [PageController::class, 'index'])
+            ->name('pages.index');
+        Route::get('/{page}', [PageController::class, 'show'])
+            ->where('page', GenerateSlugAction::getExcludedSlugsRegexPattern())
+            ->name('pages.show');
+    });
+}
