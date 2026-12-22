@@ -1,5 +1,7 @@
 <?php
 
+/** @noinspection PhpUndefinedMethodInspection */
+
 use App\Mail\ContactMessageReceived;
 use App\Models\Message;
 use Database\Seeders\BusinessHoursSeeder;
@@ -43,6 +45,18 @@ test('it displays business hours on the contact page', function () {
         ->assertSee('Openingstijden')
         ->assertSee(__('filament-business-hours::filament-business-hours.days.monday'))
         ->assertSee(__('filament-business-hours::filament-business-hours.days.saturday'));
+});
+
+test('it hides business hours on the contact page when opening hours are disabled', function () {
+    (new BusinessHoursSeeder)->run();
+    config()->set('stickler.options.enable_opening_hours', false);
+
+    $response = $this->get(route('contact.index'));
+
+    $response->assertSuccessful()
+        ->assertViewIs('public.contact')
+        ->assertViewHas('openingHours', fn ($value) => $value instanceof OpeningHours)
+        ->assertDontSee(__('filament-business-hours::filament-business-hours.navigation.label'));
 });
 
 test('it displays upcoming exceptional hours and vacation periods on the contact page', function () {
