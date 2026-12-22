@@ -63,5 +63,10 @@ return [
 
     'options' => [
         'enable_public_login' => env('ST_ENABLE_PUBLIC_LOGIN', true),
+        'enable_blog_management' => env('ST_ENABLE_BLOG_MANAGEMENT', true),
+        'enable_project_management' => env('ST_ENABLE_PROJECT_MANAGEMENT', true),
+        'enable_page_management' => env('ST_ENABLE_PAGE_MANAGEMENT', true),
+        'enable_opening_hours' => env('ST_ENABLE_OPENING_HOURS', true),
+        'enable_contact_messages' => env('ST_ENABLE_CONTACT_MESSAGES', true),
     ],
 ];

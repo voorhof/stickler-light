@@ -1,5 +1,7 @@
 <?php
 
+/** @noinspection PhpUndefinedMethodInspection */
+
 use App\Filament\Pages\Spatie\Health;
 use App\Models\Permission;
 use App\Models\Role;
@@ -78,11 +80,12 @@ describe('page configuration', function () {
 });
 
 describe('header actions', function () {
-    test('it has the health check header action', function () {
+    test('it has both health check header actions with distinct names', function () {
         $this->actingAs($this->adminUser);
 
         livewire(Health::class)
-            ->assertActionExists('healthCheck');
+            ->assertActionExists('healthCheck')
+            ->assertActionExists('pauseHealthCheck');
     });
 
     test('it can run the health check action from the page', function () {

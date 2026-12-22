@@ -40,22 +40,28 @@ class CategoriesTable
                     ->label(__('Parent category'))
                     ->default('—'),
                 IconColumn::make('for_pages')
-                    ->label(__('For :model', ['model' => __('Pages')])),
+                    ->label(__('For :model', ['model' => __('Pages')]))
+                    ->visible(config('stickler.options.enable_page_management')),
                 IconColumn::make('for_posts')
-                    ->label(__('For :model', ['model' => __('Blogposts')])),
+                    ->label(__('For :model', ['model' => __('Blogposts')]))
+                    ->visible(config('stickler.options.enable_blog_management')),
                 IconColumn::make('for_projects')
-                    ->label(__('For :model', ['model' => __('Projects')])),
+                    ->label(__('For :model', ['model' => __('Projects')]))
+                    ->visible(config('stickler.options.enable_project_management')),
                 CreatedColumn::make(),
                 UpdatedColumn::make(),
                 DeletedColumn::make(),
             ])
             ->filters([
                 ForModelsFilter::make('for_pages')
-                    ->modelName(__('Pages')),
+                    ->modelName(__('Pages'))
+                    ->visible(config('stickler.options.enable_page_management')),
                 ForModelsFilter::make('for_posts')
-                    ->modelName(__('Blogposts')),
+                    ->modelName(__('Blogposts'))
+                    ->visible(config('stickler.options.enable_blog_management')),
                 ForModelsFilter::make('for_projects')
-                    ->modelName(__('Projects')),
+                    ->modelName(__('Projects'))
+                    ->visible(config('stickler.options.enable_project_management')),
                 TrashedFilter::make(),
             ])
             ->recordActions([

@@ -35,17 +35,20 @@ class CategoryForm
                             resource: PageResource::class,
                             relationName: 'pages',
                             modelLabel: 'Pages',
-                            icon: Heroicon::OutlinedDocumentText),
+                            icon: Heroicon::OutlinedDocumentText,
+                        )->visible(config('stickler.options.enable_page_management')),
                         LinkedModelsSection::make(
                             resource: PostResource::class,
                             relationName: 'posts',
                             modelLabel: 'Blogposts',
-                            icon: Heroicon::OutlinedPencilSquare),
+                            icon: Heroicon::OutlinedPencilSquare,
+                        )->visible(config('stickler.options.enable_blog_management')),
                         LinkedModelsSection::make(
                             resource: ProjectResource::class,
                             relationName: 'projects',
                             modelLabel: 'Projects',
-                            icon: Heroicon::OutlinedBriefcase),
+                            icon: Heroicon::OutlinedBriefcase,
+                        )->visible(config('stickler.options.enable_project_management')),
                         SettingsSection::make(
                             hasPublished: false,
                         ),
