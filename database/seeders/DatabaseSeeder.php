@@ -14,15 +14,31 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([
-            AdminUserAndRoleSeeder::class,
-            BusinessHoursSeeder::class,
-            MessageSeeder::class,
-            PageSeeder::class,
-            PostSeeder::class,
-            ProjectSeeder::class,
-            CategorySeeder::class,
-            TagSeeder::class,
-        ]);
+        $seeders = [AdminUserAndRoleSeeder::class];
+
+        if (config('stickler.options.enable_opening_hours')) {
+            $seeders[] = BusinessHoursSeeder::class;
+        }
+
+        if (config('stickler.options.enable_contact_messages')) {
+            $seeders[] = MessageSeeder::class;
+        }
+
+        if (config('stickler.options.enable_page_management')) {
+            $seeders[] = PageSeeder::class;
+        }
+
+        if (config('stickler.options.enable_blog_management')) {
+            $seeders[] = PostSeeder::class;
+        }
+
+        if (config('stickler.options.enable_project_management')) {
+            $seeders[] = ProjectSeeder::class;
+        }
+
+        $seeders[] = CategorySeeder::class;
+        $seeders[] = TagSeeder::class;
+
+        $this->call($seeders);
     }
 }
