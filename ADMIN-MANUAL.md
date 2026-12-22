@@ -136,15 +136,21 @@ Een zelf ingevulde datum/tijd en de **Publish**-actie zijn dus twee verschillend
 
 De openbare website toont gepubliceerde blogposts, projecten en pagina’s. Een onderdeel in Filament is niet automatisch een openbare pagina: het moet gepubliceerd zijn en de betreffende pagina moet bestaan. Gebruik **View (Bekijken)** als die knop beschikbaar is, of open de pagina op de website.
 
+Welke onderdelen beschikbaar zijn, hangt ook af van sitebrede feature-instellingen die een technisch beheerder beheert; 
+dit staat los van je persoonlijke rechten. 
+Blogposts, projecten, pagina’s, openingstijden en contactberichten kunnen worden uitgeschakeld. 
+Als contentbeheer voor blogposts, projecten of pagina’s is uitgeschakeld, is ook de bijbehorende openbare sectie niet beschikbaar. 
+Vraag de technisch beheerder als een onderdeel ontbreekt.
+
 | Openbare pagina | Wat bezoekers zien | Waar je de inhoud beheert |
 | --- | --- | --- |
-| Startpagina (`/`) | Kaarten naar blogposts, projecten, pagina’s, contact en de brandbook. Als openbare accounts zijn ingeschakeld, staat er ook een accountkaart. | De startpagina is een navigatieoverzicht; er is geen aparte startpagina-editor in Filament. De kaarten leiden naar de bijbehorende openbare onderdelen. |
+| Startpagina (`/`) | Een overzicht met links naar de beschikbare blogposts, projecten, pagina’s, contact en de brandbook.| De startpagina is een navigatieoverzicht; er is geen aparte startpagina-editor in Filament. De kaarten leiden naar de bijbehorende gepubliceerde inhoud. |
 | Blogposts (`/posts`, `/posts/{blogpost}`) | Een overzicht en afzonderlijke pagina’s voor gepubliceerde blogposts. | **Content management → Blogposts**. |
 | Projecten (`/projects`, `/projects/{project}`) | Een overzicht en afzonderlijke projectpagina’s. | **Content management → Projects**. |
 | Pagina’s (`/pages`, `/{paginanaam}`) | Een overzicht en afzonderlijke gewone inhoudspagina’s. De URL van een detailpagina gebruikt de paginanaam. | **Content management → Pages**. |
-| Contact (`/contact`) | Contactgegevens, eventueel ingestelde openingstijden en een formulier om een bericht te sturen. | Contactgegevens en sociale links staan in **Instellingen → Algemene instellingen (Settings → General settings)**; openingstijden staan in **Instellingen → Openingstijden (Settings → Business hours)**. Ingestuurde vragen verschijnen bij **Berichten (Messages)**. |
-| Voorwaarden (`/algemene-voorwaarden`), privacy (`/privacy-policy`) en cookies (`/cookie-policy`) | De bijbehorende juridische tekst. | **Instellingen → Voorwaarden en beleid (Settings → Terms and policies)**. Elke tekst heeft een eigen veld. |
-| Brandbook (`/brandbook`) | De openbare stijlgids van Stickler Light. | Er is geen bijbehorende inhoudsresource in Filament; deze pagina wordt niet vanuit het CMS bewerkt. |
+| Contact (`/contact`) | Contactgegevens, openingstijden wanneer ingeschakeld en een formulier wanneer contactberichten zijn ingeschakeld. | Contactgegevens en sociale links staan in **Settings → General settings**. Openingstijden staan in **Settings → Business hours** als `ST_ENABLE_OPENING_HOURS` is ingeschakeld. Berichten verschijnen bij **Messages** als `ST_ENABLE_CONTACT_MESSAGES` is ingeschakeld; contactgegevens blijven beschikbaar wanneer berichten zijn uitgeschakeld. |
+| Voorwaarden (`/algemene-voorwaarden`), privacy (`/privacy-policy`) en cookies (`/cookie-policy`) | De bijbehorende juridische tekst. | **Settings → Terms and policies**. Elke tekst heeft een eigen veld. |
+| Brandbook (`/brandbook`) | De stijlgids van Stickler; toegang vereist de permissie `access brandbook`. | Er is geen bijbehorende inhoudsresource in Filament; deze pagina wordt niet vanuit het CMS bewerkt. |
 
 De overzichten tonen gepubliceerde inhoud en kunnen de ingestelde weergavevolgorde gebruiken. Als een item ontbreekt, controleer dan eerst of het gepubliceerd is en of de openbare route bij het juiste soort inhoud hoort. Maak niet meteen een tweede item aan.
 
@@ -184,7 +190,7 @@ Verander rollen of permissies alleen als je daarvoor verantwoordelijk bent. Een 
 
 ### Openingstijden
 
-De pagina **Instellingen → Openingstijden (Settings → Business hours)** beheert de gewone openingstijden per weekdag, afwijkende openingsuren of sluitingsdagen, jaarlijkse uitzonderingen en vakantieperiodes. Controleer bij een wijziging ook de gekozen tijdzone. Sla de aanpassing op en controleer daarna de openingstijden en uitzonderingen op **Contact** op de openbare website.
+Wanneer `ST_ENABLE_OPENING_HOURS` is ingeschakeld, beheert de pagina **Settings → Business hours** de gewone openingstijden per weekdag, afwijkende openingsuren of sluitingsdagen, jaarlijkse uitzonderingen en vakantieperiodes. Controleer bij een wijziging ook de gekozen tijdzone. Sla de aanpassing op en controleer daarna de openingstijden en uitzonderingen op **Contact** op de openbare website. Als de instelling uitstaat, is deze beheerpagina niet beschikbaar en worden openingstijden niet op de openbare contactpagina getoond.
 
 ### Paginaweergaven en activiteit
 
@@ -339,15 +345,17 @@ An entered date and time and the **Publish** action are separate. **Publish** re
 
 The public website displays published blogposts, projects, and pages. An item in Filament is not automatically a public page: it must be published, and the matching public page must exist. Use **View** when available, or open the page on the website.
 
+Availability also depends on site-wide feature settings managed by a technical administrator; these are separate from your personal permissions. Blogposts, projects, pages, business hours, and contact messages can be disabled. When blogpost, project, or page management is disabled, its corresponding public section is unavailable too. Ask the technical administrator if a section is missing.
+
 | Public page | What visitors see | Where to manage the content |
 | --- | --- | --- |
-| Home page (`/`) | Cards linking to blogposts, projects, pages, contact, and the brandbook. When public accounts are enabled, there is also an account card. | The home page is a navigation overview; there is no separate home-page editor in Filament. The cards link to the corresponding public sections. |
+| Home page (`/`) | A set of links to available blogposts, projects, pages, contact, and the brandbook. | The home page is a navigation overview; there is no separate home-page editor in Filament. Its cards lead to the corresponding published content. |
 | Blogposts (`/posts`, `/posts/{blogpost}`) | An overview and individual pages for published blogposts. | **Content management → Blogposts**. |
 | Projects (`/projects`, `/projects/{project}`) | An overview and individual project pages. | **Content management → Projects**. |
 | Pages (`/pages`, `/{page slug}`) | An overview and individual ordinary content pages. A detail-page URL uses the page slug. | **Content management → Pages**. |
-| Contact (`/contact`) | Contact details, any configured business hours, and a form for sending a message. | Contact details and social links are in **Settings → General settings**; business hours are in **Settings → Business hours**. Submissions appear in **Messages**. |
+| Contact (`/contact`) | Contact details, business hours when enabled, and a form when contact messages are enabled. | Contact details and social links are in **Settings → General settings**. Business hours are in **Settings → Business hours** when `ST_ENABLE_OPENING_HOURS` is enabled. Submissions appear in **Messages** when `ST_ENABLE_CONTACT_MESSAGES` is enabled; contact details remain available when messages are disabled. |
 | Terms (`/algemene-voorwaarden`), privacy (`/privacy-policy`), and cookies (`/cookie-policy`) | The corresponding legal text. | **Settings → Terms and policies**. Each text has its own field. |
-| Brandbook (`/brandbook`) | Stickler Light’s public style guide. | There is no matching content resource in Filament; this page is not edited through the CMS. |
+| Brandbook (`/brandbook`) | Stickler’s style guide; access requires the `access brandbook` permission. | There is no matching content resource in Filament; this page is not edited through the CMS. |
 
 Overview pages show published content and may use the configured display order. If an item is missing, first check whether it is published and whether you are looking at the correct type of public page. Do not immediately create a duplicate.
 
@@ -387,7 +395,7 @@ Change roles or permissions only if you are responsible for access. A role that 
 
 ### Business hours
 
-The **Settings → Business hours** page manages regular hours for each weekday, changed opening hours or closure days, annual exceptions, and holiday periods. Check the selected time zone when making a change. Save the update, then check the hours and exceptions on the public **Contact** page.
+When `ST_ENABLE_OPENING_HOURS` is enabled, the **Settings → Business hours** page manages regular hours for each weekday, changed opening hours or closure days, annual exceptions, and holiday periods. Check the selected time zone when making a change. Save the update, then check the hours and exceptions on the public **Contact** page. When the setting is off, this admin page is unavailable and opening hours are hidden from the public contact page.
 
 ### Page views and activity
 
