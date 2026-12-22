@@ -45,6 +45,7 @@ class AdminPanelProvider extends PanelProvider
         $projectManagementEnabled = config('stickler.options.enable_project_management');
         $pageManagementEnabled = config('stickler.options.enable_page_management');
         $openingHoursEnabled = config('stickler.options.enable_opening_hours');
+        $contactMessagesEnabled = config('stickler.options.enable_contact_messages');
 
         return $panel
             ->default()
@@ -85,12 +86,15 @@ class AdminPanelProvider extends PanelProvider
                 ActivityResource::class,
                 CategoryResource::class,
                 MediaResource::class,
-                MessageResource::class,
                 PageViewResource::class,
                 PermissionsResource::class,
                 RoleResource::class,
                 TagResource::class,
                 UserResource::class,
+
+                ...($contactMessagesEnabled ? [
+                    MessageResource::class,
+                ] : []),
 
                 ...($pageManagementEnabled ? [
                     PageResource::class,

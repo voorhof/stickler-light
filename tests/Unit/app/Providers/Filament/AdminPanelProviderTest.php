@@ -4,6 +4,7 @@
 
 use App\Filament\Pages\Auth\EditProfile;
 use App\Filament\Plugins\BusinessHoursPlugin;
+use App\Filament\Resources\Messages\MessageResource;
 use App\Filament\Resources\Pages\PageResource;
 use App\Filament\Resources\Posts\PostResource;
 use App\Filament\Resources\Projects\ProjectResource;
@@ -188,6 +189,15 @@ test('it excludes only the content resource disabled by its management option', 
         PostResource::class,
     ],
 ]);
+
+test('it does not register the message resource when contact messages are disabled', function () {
+    config()->set('stickler.options.enable_contact_messages', false);
+
+    $provider = new AdminPanelProvider(app());
+    $panel = $provider->panel(new Panel);
+
+    expect($panel->getResources())->not->toContain(MessageResource::class);
+});
 
 test('it configures page and widget discovery paths', function () {
     $provider = new AdminPanelProvider(app());
