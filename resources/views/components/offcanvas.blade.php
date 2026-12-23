@@ -1,4 +1,7 @@
-@php use App\Settings\GeneralSettings; @endphp
+@php
+    use App\Filament\Pages\Dashboard;
+    use App\Settings\GeneralSettings;
+@endphp
 <div
     class="c-offcanvas offcanvas offcanvas-end"
     tabindex="-1"
@@ -89,7 +92,9 @@
                     data-toggle="dropdown"
                     aria-label="@lang('Toggle theme')"
                 >
-                    <svg class="color-scheme-theme-icon color-scheme-theme-icon-active" aria-hidden="true"><use href="#circle-half"></use></svg>
+                    <svg class="color-scheme-theme-icon color-scheme-theme-icon-active" aria-hidden="true">
+                        <use href="#circle-half"></use>
+                    </svg>
                     <span id="color-scheme-theme-switcher-text">@lang('Toggle theme')</span>
                 </button>
 
@@ -101,9 +106,13 @@
                             data-theme-value="light"
                             aria-pressed="false"
                         >
-                            <svg class="color-scheme-theme-icon me-2 opacity-50" aria-hidden="true"><use href="#sun-fill"></use></svg>
+                            <svg class="color-scheme-theme-icon me-2 opacity-50" aria-hidden="true">
+                                <use href="#sun-fill"></use>
+                            </svg>
                             @lang('Light')
-                            <svg class="color-scheme-theme-icon d-none ms-auto" aria-hidden="true"><use href="#check2"></use></svg>
+                            <svg class="color-scheme-theme-icon d-none ms-auto" aria-hidden="true">
+                                <use href="#check2"></use>
+                            </svg>
                         </button>
                     </li>
                     <li>
@@ -113,9 +122,13 @@
                             data-theme-value="dark"
                             aria-pressed="false"
                         >
-                            <svg class="color-scheme-theme-icon me-2 opacity-50" aria-hidden="true"><use href="#moon-stars-fill"></use></svg>
+                            <svg class="color-scheme-theme-icon me-2 opacity-50" aria-hidden="true">
+                                <use href="#moon-stars-fill"></use>
+                            </svg>
                             @lang('Dark')
-                            <svg class="color-scheme-theme-icon d-none ms-auto" aria-hidden="true"><use href="#check2"></use></svg>
+                            <svg class="color-scheme-theme-icon d-none ms-auto" aria-hidden="true">
+                                <use href="#check2"></use>
+                            </svg>
                         </button>
                     </li>
                     <li>
@@ -125,9 +138,13 @@
                             data-theme-value="auto"
                             aria-pressed="true"
                         >
-                            <svg class="color-scheme-theme-icon me-2 opacity-50" aria-hidden="true"><use href="#circle-half"></use></svg>
+                            <svg class="color-scheme-theme-icon me-2 opacity-50" aria-hidden="true">
+                                <use href="#circle-half"></use>
+                            </svg>
                             @lang('Auto')
-                            <svg class="color-scheme-theme-icon d-none ms-auto" aria-hidden="true"><use href="#check2"></use></svg>
+                            <svg class="color-scheme-theme-icon d-none ms-auto" aria-hidden="true">
+                                <use href="#check2"></use>
+                            </svg>
                         </button>
                     </li>
                 </ul>
@@ -220,7 +237,7 @@
             @endif
 
             @can('access admin')
-                <a class="ms-auto" href="{{ route('filament.admin.pages.dashboard') }}">ADMIN</a>
+                <a class="ms-auto" href="{{ Dashboard::getUrl(panel: 'admin') }}">ADMIN</a>
             @endcan
         </div>
     </div>
