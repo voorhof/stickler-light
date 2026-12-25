@@ -34,10 +34,12 @@ Optional features—including content sections, opening hours, and contact messa
 ## Quick Install
 
 ```bash
-laravel new my-app --using=voorhof/stickler-light:v1.14.3 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler-light:v1.14.5 --phpunit --no-boost
 ```
 
 Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).
+
+Review the [platform prerequisites](STICKLER.md#requirements) before installing; contributors can start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Documentation
 
@@ -49,6 +51,9 @@ Configure `.env` with your database, mail driver, and application settings. For 
 | [NODE_MODULES.md](NODE_MODULES.md) | Node.js package dependencies for frontend asset building. |
 | [ADMIN-MANUAL.md](ADMIN-MANUAL.md) | Dutch and English user guide for Stickler Light administrators. |
 | [ADMIN-MANUAL.pdf](ADMIN-MANUAL.pdf) | Printable PDF version of the administrators’ guide |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contributor setup, quality checks, and pull request guidance. |
+| [SECURITY.md](SECURITY.md) | Security vulnerability reporting and security guidance. |
+| [ACCESSIBILITY.md](ACCESSIBILITY.md) | Accessibility practices and project guidance. |
 
 ### Regenerating the administrator manual PDF
 

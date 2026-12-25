@@ -95,6 +95,20 @@ Een bevoegde medewerker kan onder **Classifications → Categories** een categor
 
 Tags zijn kortere trefwoorden. Je kunt ze in een inhoudsformulier kiezen of toevoegen via de taginvoer. Beheer bestaande tags via **Classifications → Tags** en controleer eerst of een passende tag al bestaat.
 
+### Importeren en exporteren
+
+Op de lijstpagina’s van **Pages**, **Blogposts**, **Projects** en **Users** staan, als je account ze mag gebruiken, acties om records te importeren en exporteren. **Orders** kunnen worden geëxporteerd maar niet via deze actie worden geïmporteerd. De importactie accepteert CSV en biedt een voorbeeldbestand aan. Gebruik dat bestand, behoud de kopregel en koppel de CSV-kolommen in het importvenster aan de juiste velden.
+
+| Onderdeel | Verplichte velden | Optionele velden |
+| --- | --- | --- |
+| Pages en Blogposts | `slug`, `title`, `intro` | `content`, `published_at` |
+| Projects | `slug`, `title`, `intro` | `content`, `website_title`, `website_url`, `published_at` |
+| Users | `name`, `email` | `locale` |
+
+De import controleert verplichte waarden en veldformaten. `published_at` moet leeg zijn of een geldige datum bevatten; een lege waarde laat het item ongepubliceerd. Media, categorieën en tags zijn geen importvelden en moeten zo nodig in het beheerportaal worden ingesteld. De melding na afloop toont het aantal geslaagde en mislukte rijen; bekijk de foutdetails, herstel de brongegevens en importeer mislukte rijen opnieuw.
+
+Exports bevatten de beschikbare gegevens van het gekozen onderdeel. Gebruikerexports bevatten namen en e-mailadressen. Behandel deze bestanden als vertrouwelijke persoonsgegevens en deel ze alleen via goedgekeurde kanalen met bevoegde medewerkers.
+
 ### Berichten beantwoorden
 
 Open **Messages**, lees het bericht en controleer het e-mailadres. Vul je antwoord in het veld **Reply** in; dit veld laat maximaal 1.000 tekens toe. Sla het record op en kies **Send email (E-mail verzenden)**. Bevestig pas nadat je ontvanger en antwoord opnieuw hebt gecontroleerd. De verzendactie kan alleen verschijnen als je account het bericht mag aanpassen. Een bericht kan daarnaast worden gearchiveerd; archiveren is niet hetzelfde als permanent verwijderen.
@@ -305,6 +319,20 @@ Choose only categories that fit the item. Categories can be configured for pages
 An authorized staff member can add a category under **Classifications → Categories**. Give it a clear title and select the kinds of content it is for. A category title can contain up to 32 characters. Reuse an existing category when possible so similar content stays together.
 
 Tags are shorter keywords. Choose them in a content form or add them in the tag field. Manage existing tags under **Classifications → Tags** and check whether a suitable tag already exists before adding another.
+
+### Importing and exporting
+
+The list pages for **Pages**, **Blogposts**, **Projects**, and **Users** have import and export actions when your account is allowed to use them. **Orders** can be exported but cannot be imported through this action. The import action accepts CSV and offers an example file. Start with that file, keep its header row, and map the CSV columns to the correct fields in the import dialog.
+
+| Section | Required fields | Optional fields |
+| --- | --- | --- |
+| Pages and Blogposts | `slug`, `title`, `intro` | `content`, `published_at` |
+| Projects | `slug`, `title`, `intro` | `content`, `website_title`, `website_url`, `published_at` |
+| Users | `name`, `email` | `locale` |
+
+Imports validate required values and field formats. `published_at` must be empty or a valid date; leaving it empty keeps the item unpublished. Media, categories and tags are not import fields and must be set in the admin panel if needed. The completion notice reports successful and failed row counts; review the failure details, correct the source data, and retry failed rows.
+
+Exports contain the available data for the selected section. User exports include names and email addresses. Treat these files as confidential personal data and share them only with authorized staff through approved channels.
 
 ### Replying to messages
 
