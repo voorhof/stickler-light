@@ -34,7 +34,7 @@ Optional features—including content sections, opening hours, and contact messa
 ## Quick Install
 
 ```bash
-laravel new my-app --using=voorhof/stickler-light:v1.14.1 --phpunit --no-boost
+laravel new my-app --using=voorhof/stickler-light:v1.14.3 --phpunit --no-boost
 ```
 
 Configure `.env` with your database, mail driver, and application settings. For detailed installation steps and production deployment, see [STICKLER.md](STICKLER.md).
